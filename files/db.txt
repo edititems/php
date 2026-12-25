@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS `biblioteka` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+USE `biblioteka`;
+
+CREATE TABLE `kniga` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nazvanie` varchar(50) NOT NULL,
+  `avtor` varchar(50) NOT NULL,
+  `zhanr` varchar(30) NOT NULL,
+  `kolvo_stranic` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `kniga` (`id`, `nazvanie`, `avtor`, `zhanr`, `kolvo_stranic`) VALUES
+(1, 'Зеленые полянки', 'Бронин А. С.', 'Сказка', 349),
+(2, 'Друзья', 'Воронов П. Е.', 'Триллер', 562),
+(3, 'tsfbvsd', 'dvdvf', 'advadv', 567),
+(4, 'fsavs', 'sdvsv', 'Dvsd', 3);
+
+CREATE TABLE `user` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `FIO` varchar(50) NOT NULL,
+  `telefon` varchar(20) DEFAULT NULL,
+  `login` varchar(20) NOT NULL,
+  `parol` int(5) NOT NULL,
+  `rol` varchar(20) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `user` (`id`, `FIO`, `telefon`, `login`, `parol`, `rol`) VALUES
+(1, 'Иванов Иван Иванович', '+7 910 910 9191', 'user1', 12345, 'пользователь'),
+(2, 'Сорокина Мария Владимировна', '+7 910 980 6578', 'user2', 12345, 'пользователь'),
+(3, 'Жуков Андрей Дмитриевич', '+7 910 345 6723', 'admin', 12345, 'администратор'),
+(4, 'ergdfv', NULL, 'user', 12345, 'пользователь');
