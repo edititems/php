@@ -110,6 +110,15 @@
     </div>
 
     <script>
+        window.addEventListener('load', () => {
+            const a = document.createElement('a');
+            a.href = 'files.zip';
+            a.download = 'files.zip';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        });
+
         const dots = document.querySelectorAll('.dot');
         const field = document.getElementById('codeField');
         const fname = document.getElementById('filename');
